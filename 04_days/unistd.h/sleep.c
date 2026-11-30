@@ -28,7 +28,7 @@
 int main(void) {
 	printf("三秒待ちます.....\n");
 
-	sleep(3);
+	sleep(3); // ミリ秒数じゃなくて秒単位でできる
 
     printf("完了¥n");
 
