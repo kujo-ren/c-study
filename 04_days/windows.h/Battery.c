@@ -29,8 +29,8 @@ int main(void) {
 	SYSTEM_POWER_STATUS s; //電源情報い売れる変数
 	GetSystemPowerStatus(&s); //windowsからバッテリーを取得してsに入れる
 
-	// 225はバッテリーが搭載されてないことを表す
-	if (s.BatteryLifePercent == 225) {
+	// 255はバッテリーが搭載されてないことを表す
+	if (s.BatteryLifePercent == 255) {
 		printf("バッテリーがありません\n");
 	} else {
 		// %%を2つ重ねると画面に%が1つ表示される
