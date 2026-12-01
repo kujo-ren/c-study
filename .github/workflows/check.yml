@@ -1,4 +1,4 @@
-name: C Build Check
+name: Daily C Build Check
 
 on:
   schedule:
@@ -15,7 +15,7 @@ jobs:
       - name: Check Windows C files
         shell: bash
         run: |
-          grep -rl "windows.h" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
+          grep -rlE "windows\.h|__declspec" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
 
   build-linux:
     runs-on: ubuntu-latest
@@ -23,4 +23,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check Linux / Standard C files
         run: |
-          grep -rL "windows.h" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
+          grep -rLE "windows\.h|__declspec" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
