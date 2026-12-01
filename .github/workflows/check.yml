@@ -1,18 +1,26 @@
-name: Daily C Build Check
+name: C Build Check
 
 on:
   schedule:
+    # 毎日 夕方5時ジャスト（日本時間 17:00）に実行
     - cron: '0 17 * * *'
       timezone: 'Asia/Tokyo'
   workflow_dispatch:
 
 jobs:
-  build:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Windows C files
+        shell: bash
+        run: |
+          grep -rl "windows.h" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
+
+  build-linux:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check all C files with GCC
+      - uses: actions/checkout@v4
+      - name: Check Linux / Standard C files
         run: |
-          find . -name "*.c" -print0 | xargs -0 -n 1 gcc -fsyntax-only -Wall
+          grep -rL "windows.h" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
