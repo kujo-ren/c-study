@@ -38,7 +38,7 @@ int main(void) {
 			break;
 		}
 
-		//消費税で10%分を引く
+		//消費税で10%分を足す
 		int total = price + (price / 10);
 		//結果を表示
 		printf("税込価格 : %d 円\n", total);
