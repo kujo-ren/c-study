@@ -9,9 +9,9 @@
 ここにコミットしていくコードはスキに勉強や見返しなどをしてください。
 
 ## 実行環境
-**OS :Windows11 Pro**
+- **OS :Windows11 Pro**
 
-**コンパイラ:GCC(winLibs)**
+- **コンパイラ**: Zig (`zig cc` / Clangベース)
 
 ## ビルド方法
 ```sh
