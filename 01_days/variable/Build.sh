@@ -1,2 +1,2 @@
 #!/bin/bash
-gcc *.c && ./a.out
+zig cc *.c && ./a.out
