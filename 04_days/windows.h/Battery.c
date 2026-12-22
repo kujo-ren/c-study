@@ -26,7 +26,7 @@
 #include <windows.h>
 
 int main(void) {
-	SYSTEM_POWER_STATUS s; //電源情報い売れる変数
+	SYSTEM_POWER_STATUS s; //電源情報を入れる変数
 	GetSystemPowerStatus(&s); //windowsからバッテリーを取得してsに入れる
 
 	// 255はバッテリーが搭載されてないことを表す
