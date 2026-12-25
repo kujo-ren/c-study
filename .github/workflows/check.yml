@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install libcurl
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - name: Check Linux / Standard C files
         run: |
           grep -rLE "windows\.h|__declspec" --include="*.c" . | xargs -r -n 1 gcc -fsyntax-only -Wall
